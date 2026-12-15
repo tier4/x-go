@@ -74,7 +74,8 @@ func (f *PrismFactory) create(p *Pool, opt ContainerOption) (*state, error) {
 }
 
 func (f *PrismFactory) ready(p *Pool, s *state) error {
-	u, err := url.JoinPath(s.DSN, f.HealthCheckPath)
+	// HealthCheckPath is set by the test author, not by untrusted input.
+	u, err := url.JoinPath(s.DSN, f.HealthCheckPath) // #nosec G125
 	if err != nil {
 		return fmt.Errorf("invalid heath check path: %w", err)
 	}
